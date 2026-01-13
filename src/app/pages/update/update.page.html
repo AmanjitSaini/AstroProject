@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Update Page</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  @if (selectedItem._id) {
+    <ion-card color="light">
+      <ion-card-header>
+        <ion-card-title>Update Item</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <form>
+          <ion-item>
+            <ion-label position="stacked">Question</ion-label>
+            <ion-input type="text" [(ngModel)]="selectedItem.question" name="question"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Answer</ion-label>
+            <ion-textarea [(ngModel)]="selectedItem.answer" name="answer" rows="2"></ion-textarea>
+          </ion-item>
+          <br>
+
+          <ion-button  color="primary" (click)="updateItem()">
+            Update
+          </ion-button>
+          <ion-button  (click)="deleteItem()" color="danger">
+            Delete
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <ion-card color="light">
+    <ion-card-header>
+      <ion-card-title>Add New Item</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form>
+        <ion-item>
+          <ion-label position="stacked">Question</ion-label>
+          <ion-input type="text" [(ngModel)]="newQuestion" name="newQuestion"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Answer</ion-label>
+          <ion-textarea [(ngModel)]="newAnswer" name="newAnswer" rows="2"></ion-textarea>
+        </ion-item>
+        <br>
+
+        <ion-button color="success" (click)="addItem()" >
+          Add New
+        </ion-button>
+      </form>
+      <br>
+      <br>
+      <p>{{outMsg}}</p>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

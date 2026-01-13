@@ -3,28 +3,30 @@
     <ion-menu contentId="main-content" type="overlay">
       <ion-content>
         <ion-list id="inbox-list">
-          <ion-list-header>Inbox</ion-list-header>
-          <ion-note>hi&#64;ionicframework.com</ion-note>
+          <ion-list-header color="primary">Astronomy FAQs<br>saiamanj@sheridancollege.ca </ion-list-header>
+          <ion-note></ion-note>
 
-          @for (p of appPages; track p; let i = $index) {
-            <ion-menu-toggle auto-hide="false">
-              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
-                <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
-                <ion-label>{{ p.title }}</ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-          }
-        </ion-list>
-
-        <ion-list id="labels-list">
-          <ion-list-header>Labels</ion-list-header>
-
-          @for (label of labels; track label) {
-            <ion-item lines="none">
-              <ion-icon aria-hidden="true" slot="start" ios="bookmark-outline" md="bookmark-sharp"></ion-icon>
-              <ion-label>{{ label }}</ion-label>
+          <ion-menu-toggle auto-hide="false">
+            <ion-item color="success" routerDirection="root" routerLink="/main" lines="none" detail="false" routerLinkActive="selected">
+              <ion-icon color="primary" aria-hidden="true" slot="start" ios="home-outline" md="home-sharp"></ion-icon>
+              <ion-label color="primary">Main</ion-label>
             </ion-item>
-          }
+          </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="false">
+            <ion-item color="primary" routerDirection="root" routerLink="/listing" lines="none" detail="false" routerLinkActive="selected">
+              <ion-icon color="success" aria-hidden="true" slot="start" ios="list-outline" md="list-sharp"></ion-icon>
+              <ion-label color="success">Listing</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="false">
+            <ion-item color="warning" routerDirection="root" routerLink="/update" lines="none" detail="false" routerLinkActive="selected">
+              <ion-icon color="primary" aria-hidden="true" slot="start" ios="create-outline" md="create-sharp"></ion-icon>
+              <ion-label color="primary">Update</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
         </ion-list>
       </ion-content>
     </ion-menu>

@@ -1,0 +1,21 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Listing Page</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  @for (item of faqs; track item._id) {
+    <ion-item color="light" (click)="goToUpdate(item)">
+      <ion-label>
+        <h2 >{{item.question}}</h2>
+        <p>{{item.answer}}</p>
+      </ion-label>
+    </ion-item>
+  }
+
+</ion-content>

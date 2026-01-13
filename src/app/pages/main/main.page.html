@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Main</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card color="light">
+    
+    <ion-card-content>
+      <form>
+        <ion-item>
+          <ion-label position="stacked">Database Name</ion-label>
+          <ion-input type="text" [(ngModel)]="dbName" name="dbName"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Collection Name</ion-label>
+          <ion-input type="text" [(ngModel)]="collName" name="collName"></ion-input>
+        </ion-item>
+        <br>
+
+        <ion-button color="primary" size="small" (click)="createDB()" [disabled]="isCreated">
+      Create Database and Collection
+    </ion-button>
+
+    <ion-button color="primary" size="small" (click)="batchLoad()" [disabled]="!isCreated">
+      Batch Load Items
+    </ion-button>
+
+    <ion-button color="primary" size="small" (click)="deleteAll()" [disabled]="!isCreated">
+      Delete All Items
+    </ion-button>
+  </form>
+  <br>
+  <br>
+
+      <p>{{outMsg}}</p>
+
+    </ion-card-content>
+  </ion-card>
+</ion-content>
